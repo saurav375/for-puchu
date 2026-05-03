@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anushre 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ffafcc;
+            --light-pink: #ffc8dd;
+            --blue: #a2d2ff;
+            --dark-blue: #bde0fe;
+            --text: #5e548e;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, var(--light-pink), var(--dark-blue));
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 { font-family: 'Pacifico', cursive; color: #ff5c8a; font-size: 2.2rem; margin: 0; }
+        .sub-heading { font-size: 1.1rem; margin: 15px 0; font-weight: 500; }
+        .big-kinu { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ff5c8a; }
+        .i-love-you { font-family: 'Pacifico', cursive; font-size: 3rem; color: #ff4d6d; animation: heartbeat 1.2s infinite; }
+
+        .btn {
+            background: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 700;
+            color: #ff5c8a;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 175, 204, 0.4);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); }
+
+        .circle-btn {
+            width: 80px; height: 80px; border-radius: 50%; border: none;
+            background: var(--pink); color: white; font-weight: bold;
+            cursor: pointer; animation: pulse 2s infinite;
+        }
+
+        .progress-container { width: 100%; background: #eee; border-radius: 20px; margin: 20px 0; overflow: hidden; }
+        .progress-bar { width: 0%; height: 15px; background: linear-gradient(to right, var(--blue), var(--pink)); transition: width 0.1s linear; }
+
+        .note {
+            background: white; margin: 10px 0; padding: 15px; border-radius: 15px;
+            cursor: pointer; border-left: 5px solid var(--pink); transition: 0.3s;
+        }
+        .note.revealed { background: #f0f8ff; border-left: 5px solid var(--blue); font-style: italic; }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 175, 204, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 175, 204, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 175, 204, 0); } }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+<!-- Background Music -->
+<!-- REPLACE "your-song.mp3" WITH THE NAME OF YOUR ACTUAL MP3 FILE -->
+<audio id="myAudio" loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <!-- Step 1: Intro -->
+    <div id="step1">
+        <h1 class="floating">Hey Anushre cutiepie</h1>
+        <p class="sub-heading">do u even know how cute you are ?</p>
+        <button class="btn" onclick="startLoading()">check</button>
+    </div>
+
+    <!-- Step 2: Loading -->
+    <div id="step2" class="hidden fade-in">
+        <p class="sub-heading">Measuring your cuteness......</p>
+        <div class="progress-container">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+        <h2 id="percent">0%</h2>
+        <div id="warning" class="hidden">
+            <p style="color: #ff4d6d; font-weight: bold;">Warning : too cute to handle</p>
+            <button class="btn" onclick="showNotes()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Step 3: Notes -->
+    <div id="step3" class="hidden fade-in">
+        <h2 class="big-kinu">Kinu Cutieee</h2>
+        <p>Tap each one to reveal</p>
+        <div id="notes-container">
+            <div class="note" onclick="revealNote(this, 1)">click Cutieee</div>
+            <div class="note" onclick="revealNote(this, 2)">click Cutieee</div>
+            <div class="note" onclick="revealNote(this, 3)">click Cutieee</div>
+        </div>
+        <button id="seeMore" class="btn hidden" style="margin-top:20px;" onclick="showFinal()">see more</button>
+    </div>
+
+    <!-- Step 4: Circle Button -->
+    <div id="step4" class="hidden fade-in">
+        <p class="sub-heading">a little note for uhh</p>
+        <button class="circle-btn" onclick="openLetter()">click</button>
+    </div>
+
+    <!-- Step 5: Final Letter -->
+    <div id="step5" class="hidden fade-in">
+        <div style="text-align: left; line-height: 1.6; padding: 10px;">
+            <p>I'm really sorry, my love. I upset the most precious and adorable person in my life.</p>
+            <br>
+            <p>Please forgive me my <strong>PUCHUu</strong> i won't leave you in this life or any other life. I promise.</p>
+        </div>
+        <h2 class="i-love-you">I love you</h2>
+    </div>
+</div>
+
+<script>
+    let clickedNotes = 0;
+    const messages = [
+        "I messed up... and i'm really sorry for that...",
+        "I promise i won't leave you",
+        "Please forgive me.... you are very valuable to me"
+    ];
+
+    function startLoading() {
+        // Start Music
+        let audio = document.getElementById("myAudio");
+        audio.play().catch(e => console.log("Audio play failed, user must interact first."));
+
+        document.getElementById('step1').classList.add('hidden');
+        document.getElementById('step2').classList.remove('hidden');
+        
+        let bar = document.getElementById('bar');
+        let percent = document.getElementById('percent');
+        let count = 0;
+        
+        let timer = setInterval(() => {
+            count += 10;
+            bar.style.width = (count / 10) + "%";
+            percent.innerText = count + "%";
+            
+            if (count >= 1000) {
+                clearInterval(timer);
+                document.getElementById('warning').classList.remove('hidden');
+            }
+        }, 18);
+    }
+
+    function showNotes() {
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('step3').classList.remove('hidden');
+    }
+
+    function revealNote(element, num) {
+        if (!element.classList.contains('revealed')) {
+            element.innerText = messages[num-1];
+            element.classList.add('revealed');
+            clickedNotes++;
+            if (clickedNotes === 3) {
+                document.getElementById('seeMore').classList.remove('hidden');
+            }
+        }
+    }
+
+    function showFinal() {
+        document.getElementById('step3').classList.add('hidden');
+        document.getElementById('step4').classList.remove('hidden');
+    }
+
+    function openLetter() {
+        document.getElementById('step4').classList.add('hidden');
+        document.getElementById('step5').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
